@@ -1,0 +1,537 @@
+/* ==========================================================
+   NOVARA — Stylesheet
+   Palette: soft off-white background, deep indigo + teal accents
+   Fonts:   Poppins (headings) / Inter (body)
+   ========================================================== */
+
+:root{
+  /* ---- Colors ---- */
+  --bg:            #faf9fc;
+  --surface:       #ffffff;
+  --indigo:        #4f3ff0;
+  --indigo-dark:   #3c2fc4;
+  --teal:          #00c2a8;
+  --text-heading:  #161227;
+  --text-body:     #5c5773;
+  --line:          #e8e6f0;
+
+  /* ---- Typography ---- */
+  --font-heading: 'Poppins', Georgia, serif;
+  --font-body:    'Inter', 'Segoe UI', sans-serif;
+
+  /* ---- Layout ---- */
+  --radius:      16px;
+  --radius-sm:   10px;
+  --max-width:   1180px;
+  --transition:  0.3s cubic-bezier(.4,0,.2,1);
+  --shadow-soft: 0 10px 30px rgba(22,18,39,0.08);
+  --shadow-lift: 0 18px 40px rgba(79,63,240,0.18);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after{ box-sizing:border-box; margin:0; padding:0; }
+
+html{
+  scroll-behavior:smooth; /* Requirement #6 — smooth scroll navigation, CSS only */
+}
+
+body{
+  background:var(--bg);
+  color:var(--text-body);
+  font-family:var(--font-body);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; display:block; border-radius:var(--radius); }
+
+a{ text-decoration:none; color:inherit; }
+
+h1, h2, h3{
+  font-family:var(--font-heading);
+  color:var(--text-heading);
+  line-height:1.2;
+}
+
+section{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:100px 24px;
+}
+
+/* ---------- Reusable eyebrow label + section heading ---------- */
+.eyebrow{
+  display:inline-block;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  font-size:13px;
+  font-weight:600;
+  color:var(--indigo);
+  margin-bottom:14px;
+}
+
+.section-heading{
+  text-align:center;
+  max-width:600px;
+  margin:0 auto 56px;
+}
+
+.section-heading h2{ font-size:clamp(26px, 3.5vw, 36px); }
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-block;
+  padding:15px 32px;
+  border-radius:999px;
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:15px;
+  transition:transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition), border-color var(--transition);
+  border:2px solid transparent;
+}
+
+.btn-primary{
+  background:var(--indigo);
+  color:#fff;
+}
+
+.btn-primary:hover{
+  background:var(--indigo-dark);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-lift);
+}
+
+.btn-ghost{
+  border-color:var(--line);
+  color:var(--text-heading);
+  background:transparent;
+}
+
+.btn-ghost:hover{
+  border-color:var(--indigo);
+  color:var(--indigo);
+  transform:translateY(-3px);
+}
+
+.btn-light{
+  background:#fff;
+  color:var(--indigo);
+}
+
+.btn-light:hover{
+  transform:translateY(-3px);
+  box-shadow:0 18px 40px rgba(0,0,0,0.18);
+}
+
+/* ==========================================================
+   CSS-ONLY HAMBURGER TOGGLE
+   The checkbox itself stays invisible and out of the flow;
+   its :checked state (further down) drives the mobile menu.
+   ========================================================== */
+.nav-toggle{
+  position:absolute;
+  opacity:0;
+  pointer-events:none;
+}
+
+/* ==========================================================
+   NAVBAR
+   ========================================================== */
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(250,249,252,0.85);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+
+.navbar-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:18px 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  position:relative;
+}
+
+.logo{
+  font-family:var(--font-heading);
+  font-weight:800;
+  font-size:22px;
+  color:var(--text-heading);
+  letter-spacing:.02em;
+}
+
+.nav-menu{
+  display:flex;
+  align-items:center;
+  gap:36px;
+}
+
+.nav-menu a{
+  font-size:15px;
+  font-weight:500;
+  color:var(--text-body);
+  position:relative;
+  transition:color var(--transition);
+}
+
+/* underline sweep on hover — requirement #8 (hover animation on nav links) */
+.nav-menu a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:var(--indigo);
+  transition:width var(--transition);
+}
+
+.nav-menu a:hover{ color:var(--text-heading); }
+.nav-menu a:hover::after{ width:100%; }
+
+.nav-cta{ padding:10px 22px; font-size:14px; }
+.nav-cta::after{ display:none; } /* no underline animation on the button itself */
+
+/* ---------- Hamburger icon (mobile only, built with 3 spans) ---------- */
+.hamburger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  z-index:110;
+}
+
+.hamburger span{
+  width:26px;
+  height:2px;
+  background:var(--text-heading);
+  border-radius:2px;
+  transition:transform var(--transition), opacity var(--transition);
+}
+
+/* ==========================================================
+   HERO SECTION
+   ========================================================== */
+.hero{
+  display:flex;
+  align-items:center;
+  gap:60px;
+  padding-top:90px;
+  padding-bottom:90px;
+}
+
+.hero-text{ flex:1; min-width:300px; }
+.hero-media{ flex:1; min-width:280px; }
+
+.hero-text h1{
+  font-size:clamp(34px, 5vw, 54px);
+  margin-bottom:22px;
+}
+
+.hero-desc{
+  font-size:17px;
+  max-width:460px;
+  margin-bottom:32px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+
+.hero-media img{
+  box-shadow:var(--shadow-soft);
+}
+
+/* ==========================================================
+   ABOUT / INTRO SECTION
+   ========================================================== */
+.about{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:60px;
+  background:var(--surface);
+  border-radius:var(--radius);
+}
+
+.about-text{ flex:1; min-width:280px; }
+.about-text h2{ font-size:clamp(24px, 3.2vw, 32px); margin-bottom:16px; }
+
+.stats{
+  flex:1;
+  min-width:280px;
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.stat-card{
+  flex:1;
+  min-width:130px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:26px 18px;
+  text-align:center;
+  transition:transform var(--transition), box-shadow var(--transition);
+}
+
+.stat-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-soft);
+}
+
+.stat-number{
+  display:block;
+  font-family:var(--font-heading);
+  font-size:28px;
+  font-weight:700;
+  color:var(--indigo);
+  margin-bottom:6px;
+}
+
+.stat-label{
+  font-size:13px;
+  color:var(--text-body);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+
+/* ==========================================================
+   FEATURES SECTION — CSS Grid, requirement #7
+   ========================================================== */
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:26px;
+}
+
+.feature-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:34px 26px;
+  text-align:left;
+  transition:transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.feature-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-lift);
+  border-color:transparent;
+}
+
+.feature-icon{
+  font-size:32px;
+  margin-bottom:18px;
+  width:56px;
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(79,63,240,0.1);
+  border-radius:var(--radius-sm);
+}
+
+.feature-card h3{
+  font-size:19px;
+  margin-bottom:10px;
+}
+
+.feature-card p{ font-size:14.5px; }
+
+/* ==========================================================
+   CTA SECTION
+   ========================================================== */
+.cta{
+  max-width:none;
+  background:linear-gradient(135deg, var(--indigo) 0%, var(--indigo-dark) 100%);
+  border-radius:var(--radius);
+  margin:0 auto 100px;
+  max-width:var(--max-width);
+  text-align:center;
+  padding:80px 24px;
+  color:#fff;
+}
+
+.cta h2{ color:#fff; font-size:clamp(26px, 3.5vw, 38px); margin-bottom:14px; }
+
+.cta p{
+  color:rgba(255,255,255,0.85);
+  margin-bottom:32px;
+  font-size:16px;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.site-footer{
+  background:var(--text-heading);
+  color:rgba(255,255,255,0.7);
+  padding:60px 24px 30px;
+}
+
+.footer-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:32px;
+  padding-bottom:36px;
+  border-bottom:1px solid rgba(255,255,255,0.12);
+}
+
+.footer-brand .logo{ color:#fff; }
+.footer-brand p{ margin-top:8px; font-size:14px; }
+
+.footer-links{
+  display:flex;
+  gap:26px;
+  flex-wrap:wrap;
+}
+
+.footer-links a{
+  font-size:14px;
+  transition:color var(--transition);
+}
+
+.footer-links a:hover{ color:#fff; }
+
+.footer-social{
+  display:flex;
+  gap:16px;
+}
+
+.footer-social a{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,0.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  transition:background var(--transition), transform var(--transition), border-color var(--transition);
+}
+
+.footer-social a:hover{
+  background:var(--indigo);
+  border-color:var(--indigo);
+  transform:translateY(-3px);
+}
+
+.footer-copy{
+  text-align:center;
+  font-size:13px;
+  margin-top:24px;
+  color:rgba(255,255,255,0.5);
+}
+
+/* ==========================================================
+   RESPONSIVE — Tablet (≤ 1024px)
+   ========================================================== */
+@media (max-width: 1024px){
+  .features-grid{ grid-template-columns:repeat(2, 1fr); }
+  .hero{ gap:40px; }
+}
+
+/* ==========================================================
+   RESPONSIVE — Mobile (≤ 768px)
+   Hamburger menu takes over here; nav-menu becomes a
+   full-width dropdown driven purely by the checkbox state.
+   ========================================================== */
+@media (max-width: 768px){
+
+  .hamburger{ display:flex; }
+
+  .nav-menu{
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:var(--surface);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0;
+    padding:0 24px;
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    border-bottom:1px solid var(--line);
+    transition:max-height var(--transition), opacity var(--transition), padding var(--transition);
+  }
+
+  .nav-menu a{
+    width:100%;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .nav-menu a::after{ display:none; } /* underline sweep doesn't suit a full-width row */
+
+  .nav-cta{
+    text-align:center;
+    margin:16px 0;
+  }
+
+  /* The core trick: when the hidden checkbox is checked, reveal the menu */
+  #nav-toggle:checked ~ .navbar .nav-menu{
+    max-height:400px;
+    opacity:1;
+    padding:8px 24px 20px;
+  }
+
+  /* Animate the hamburger into an "X" when checked */
+  #nav-toggle:checked ~ .navbar .hamburger span:nth-child(1){
+    transform:translateY(7px) rotate(45deg);
+  }
+  #nav-toggle:checked ~ .navbar .hamburger span:nth-child(2){
+    opacity:0;
+  }
+  #nav-toggle:checked ~ .navbar .hamburger span:nth-child(3){
+    transform:translateY(-7px) rotate(-45deg);
+  }
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+    padding-top:60px;
+  }
+
+  .hero-actions{ justify-content:center; }
+  .hero-desc{ margin-left:auto; margin-right:auto; }
+
+  .about{ flex-direction:column; text-align:center; padding:50px 24px; }
+  .stats{ justify-content:center; }
+
+  .features-grid{ grid-template-columns:1fr; }
+
+  section{ padding:70px 20px; }
+
+  .footer-inner{ flex-direction:column; text-align:center; }
+  .footer-links{ justify-content:center; }
+  .footer-social{ justify-content:center; }
+}
+
+/* ==========================================================
+   RESPONSIVE — Small mobile (≤ 420px)
+   ========================================================== */
+@media (max-width: 420px){
+  .hero-text h1{ font-size:30px; }
+  .btn{ padding:13px 24px; font-size:14px; width:100%; text-align:center; }
+  .hero-actions{ flex-direction:column; }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce){
+  *{ transition-duration:0.01ms !important; }
+  html{ scroll-behavior:auto; }
+}
